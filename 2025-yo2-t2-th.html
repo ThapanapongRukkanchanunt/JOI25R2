@@ -1,0 +1,247 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="ja">
+<head><meta charset="utf-8"/>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<meta content="text/css" http-equiv="Content-Style-Type"/>
+<link href="mailto:joi@ioi-jp.org" rev="made"/>
+<title>JOI 2024/2025 二次予選　問題2</title>
+<style data-generated="true">
+body {
+  font-family: "Noto Sans Thai", "TH Sarabun New", "Tahoma", sans-serif;
+  font-size: 11pt;
+  line-height: 1.5;
+  color: #111;
+  max-width: 960px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+h1, h2, h3, h4, h5, h6 {
+  color: #0f2f5f;
+  margin-top: 1.0em;
+  margin-bottom: 0.35em;
+}
+p { margin: 0.45em 0; }
+ul, ol { margin-top: 0.35em; margin-bottom: 0.55em; }
+li { margin: 0.2em 0; }
+pre, code, kbd, samp {
+  font-family: "Courier New", monospace;
+}
+pre {
+  background: #f6f6f6;
+  border: 1px solid #ddd;
+  padding: 10px 12px;
+  border-radius: 4px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+table {
+  border-collapse: collapse;
+  margin: 0.7em 0 1em 0;
+  width: auto;
+  max-width: 100%;
+}
+th, td {
+  border: 1px solid #bfbfbf;
+  padding: 6px 8px;
+  vertical-align: top;
+}
+th {
+  background: #eef3fb;
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+.source-note {
+  margin-top: 2em;
+  font-size: 9pt;
+  color: #666;
+}
+</style></head>
+<body>
+<!-- JOI-TASK-START -->
+<table>
+<tr>
+<td>
+<table border="0" cellpadding="2">
+<tr>
+<th align="center" height="70" style="font-size:large; 
+	     border-style:solid;
+	     border-color:black;
+	     border-width: 3px;" width="80">
+      โจทย์ข้อ<br/>2
+     </th>
+<th align="left" style="font-size:large;" width="600">
+　　บิลเลียด (Billiards)　(คะแนนเต็ม 100 คะแนน)<br/>
+　　จำกัดเวลา : 1 sec / จำกัดหน่วยความจำ : 1024 MB
+     </th>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+<h2 style="background-color:silver; border-style:groove; 
+	   margin-left:20px; margin-right:20px; padding:2pt; padding-left:20px;">
+  โจทย์</h2>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+Bitaro กำลังเล่นบิลเลียดอยู่ ในประเทศ JOI กีฬาบิลเลียดจะใช้ลูกบิลเลียดจำนวน <var>N</var> ลูก หมายเลข <var>1,2,...,N</var> วางอยู่บนโต๊ะ ซึ่งโต๊ะบิลเลียดนี้จะมีหลุมสำหรับตบลูกบิลเลียดให้ลงไป ลูกบิลเลียดที่ตกลงหลุมไปแล้วจะไม่ถูกนำกลับมาวางบนโต๊ะอีก และไม่สามารถตบลูกเดิมให้ลงหลุมซ้ำได้ เป้าหมายของBitaro คือการตบลูกบิลเลียดที่มีหมายเลขสูงที่สุดเท่าที่จะทำได้ให้ลงหลุม
+</p>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+การตบลูกบิลเลียดให้ลงหลุมนั้นเป็นสิ่งที่ต้องใช้สมาธิ ในตอนเริ่มต้น Bitaro มี <strong>ค่าสมาธิ</strong> อยู่ <var>X</var> และเมื่อตบลูกบิลเลียดหมายเลข <var>i</var> (<var>1 ≦ i ≦ N</var>) ลงหลุม ค่าสมาธิของเขาจะลดลง <var>A<sub>i</sub></var> หากค่าสมาธิของBitaro มีน้อยกว่า <var>A<sub>i</sub></var> เขาจะไม่สามารถตบลูกบิลเลียดหมายเลข <var>i</var> ลงหลุมได้  
+</p>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+นอกจากนี้ ในบิลเลียดเกมนี้ยังมีกฎเกี่ยวกับลำดับการตบลูกบิลเลียดอีกด้วย กล่าวคือ สำหรับลูกบิลเลียดหมายเลข <var>i</var> (<var>1 ≦ i ≦ N</var>) ถ้า <var>P<sub>i</sub> = -1</var> จะสามารถตบลูกบิลเลียดหมายเลข <var>i</var> ลงหลุมเมื่อไหร่ก็ได้ และถ้า <var>P<sub>i</sub> ≠ -1</var> การที่จะตบลูกบิลเลียดหมายเลข <var>i</var> ลงหลุมได้นั้น ลูกบิลเลียดหมายเลข <var>P<sub>i</sub></var> จะต้องถูกตบลงหลุมไปแล้ว
+</p>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+เมื่อกำหนดค่าสมาธิของBitaro และข้อมูลของลูกบิลเลียดแต่ละลูกมาให้ จงเขียนโปรแกรมเพื่อหาหมายเลขที่มากที่สุดในบรรดาลูกบิลเลียดที่Bitaro สามารถตบลงหลุมได้
+</p>
+<h2 style="background-color:silver; border-style:groove; 
+	   margin-left:20px; margin-right:20px; padding:2pt; padding-left:20px;">
+  ข้อจำกัด</h2>
+<ul style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+<li><var>1 ≦ N ≦ 200 000</var>.</li>
+<li><var>1 ≦ X ≦ 10<sup>15</sup></var>.</li>
+<li><var>1 ≦ A<sub>i</sub> ≦ 10<sup>9</sup></var> (<var>1 ≦ i ≦ N</var>).</li>
+<li><var>1 ≦ P<sub>i</sub> ≦ N</var> หรือ <var>P<sub>i</sub> = -1</var> (<var>1 ≦ i ≦ N</var>).</li>
+<li><var>P<sub>i</sub> ≠ i</var> (<var>1 ≦ i ≦ N</var>).</li>
+<li>ค่าที่รับเข้ามาทั้งหมดเป็นจำนวนเต็ม</li>
+</ul>
+<h2 style="background-color:silver; border-style:groove; 
+	   margin-left:20px; margin-right:20px; padding:2pt; padding-left:20px;">
+  ข้อย่อย</h2>
+<ol style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+<li>(<var>6</var> คะแนน) <var>N ≦ 1000</var>, <var>P<sub>i</sub> = -1</var> (<var>1 ≦ i ≦ N</var>)</li>
+<li>(<var>9</var> คะแนน) <var>N ≦ 1000</var>, <var>P<sub>1</sub> = -1</var>, <var>P<sub>i</sub> = i-1</var> (<var>2 ≦ i ≦ N</var>)</li>
+<li>(<var>16</var> คะแนน) <var>N ≦ 1000</var>, <var>P<sub>i</sub> &lt; i</var> (<var>1 ≦ i ≦ N</var>)</li>
+<li>(<var>20</var> คะแนน) <var>P<sub>i</sub> &lt; i</var> (<var>1 ≦ i ≦ N</var>)</li>
+<li>(<var>19</var> คะแนน) <var>N ≦ 1000</var></li>
+<li>(<var>30</var> คะแนน) ไม่มีข้อจำกัดเพิ่มเติม</li>
+</ol>
+<h2 style="background-color:silver; border-style:groove; 
+	   margin-left:20px; margin-right:20px; padding:2pt; padding-left:20px;">
+  ข้อมูลนำเข้า</h2>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+ข้อมูลนำเข้าจะอยู่ในรูปแบบต่อไปนี้:<br/>
+<var>N</var> <var>X</var><br/>
+<var>A<sub>1</sub></var> <var>A<sub>2</sub></var> <var>…</var> <var>A<sub>N</sub></var><br/>
+<var>P<sub>1</sub></var> <var>P<sub>2</sub></var> <var>…</var> <var>P<sub>N</sub></var>
+</p>
+<h2 style="background-color:silver; border-style:groove; 
+	   margin-left:20px; margin-right:20px; padding:2pt; padding-left:20px;">
+  ข้อมูลส่งออก</h2>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+จงแสดงผลหมายเลขของลูกบอลที่ใหญ่ที่สุดที่ Bitaro สามารถหย่อนลงหลุมได้ในบรรทัดเดียว<br/>
+อย่างไรก็ตาม หาก Bitaro ไม่สามารถหย่อนลูกบอลลงหลุมได้แม้แต่ลูกเดียว ให้แสดงผล <code>-1</code> แทน
+</p>
+<h2 style="background-color:silver; border-style:groove; 
+	   margin-left:20px; margin-right:20px; padding:2pt; padding-left:20px;">
+  ตัวอย่างข้อมูลนำเข้าและส่งออก</h2>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+<b>ตัวอย่างข้อมูลนำเข้า 1</b><br/>
+6 7<br/>
+1 2 4 3 10 100<br/>
+-1 -1 -1 -1 -1 -1
+</p>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+<b>ตัวอย่างข้อมูลส่งออก 1</b><br/>
+4
+</p>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+ในตอนแรก Bitaro มีสมาธิเท่ากับ <var>7</var><br/>
+เนื่องจาก <var>P<sub>i</sub> = -1</var> สำหรับทุก <var>i</var> (<var>1 ≦ i ≦ N</var>) Bitaro จึงสามารถหย่อนลูกบอลทุกลูกลงหลุมได้ทุกเมื่อ ตราบใดที่เขายังมีสมาธิเพียงพอ
+</p>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+ตัวอย่างเช่น Bitaro สามารถหย่อนลูกบอลหมายเลข <var>4</var> ได้โดยทำตามขั้นตอนต่อไปนี้
+</p>
+<ul style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+<li>ขั้นแรก หย่อนลูกบอลหมายเลข <var>3</var> ลงหลุม สมาธิของ Bitaro จะลดลง <var>4</var> และสมาธิที่เหลืออยู่คือ <var>3</var></li>
+<li>จากนั้น หย่อนลูกบอลหมายเลข <var>4</var> ลงหลุม สมาธิของ Bitaro จะลดลง <var>3</var> และสมาธิที่เหลืออยู่คือ <var>0</var></li>
+</ul>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+นอกจากนี้ Bitaro ไม่สามารถหย่อนลูกบอลหมายเลข <var>5,6</var> ลงหลุมได้ ดังนั้น หมายเลขของลูกบอลที่ใหญ่ที่สุดที่ Bitaro สามารถหย่อนลงหลุมได้คือ <var>4</var>
+</p>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+ตัวอย่างข้อมูลนำเข้านี้สอดคล้องกับข้อจำกัดของข้อย่อย <var>1,3,4,5,6</var>
+</p>
+<hr style="margin-left: 30px; margin-right: 30px;"/>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+<b>ตัวอย่างอินพุต 2</b><br/>
+5 12<br/>
+1 2 3 5 8<br/>
+-1 1 2 3 4
+</p>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+<b>ตัวอย่างเอาต์พุต 2</b><br/>
+4
+</p>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+ในตอนแรก สมาธิของ Bitaro คือ <var>12</var><br/>
+ตัวอย่างเช่น หากทำตามขั้นตอนด้านล่าง Bitaro จะสามารถหย่อนลูกบอลหมายเลข <var>4</var> ลงในหลุมได้
+</p>
+<ul style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+<li>อันดับแรก หย่อนลูกบอลหมายเลข <var>1</var> ลงในหลุม (เนื่องจาก <var>P<sub>1</sub> = -1</var> จึงสามารถหย่อนลูกบอลหมายเลข <var>1</var> ลงหลุมได้ตลอดเวลา)
+<ul><li>สมาธิของ Bitaro จะลดลง <var>1</var> และสมาธิที่เหลืออยู่คือ <var>11</var></li></ul>
+<li>ถัดไป หย่อนลูกบอลหมายเลข <var>2</var> ลงในหลุม (เนื่องจาก <var>P<sub>2</sub> = 1</var> และลูกบอลหมายเลข <var>1</var> ได้ถูกหย่อนลงไปแล้ว จึงสามารถหย่อนลูกบอลหมายเลข <var>2</var> ได้)
+<ul><li>สมาธิของ Bitaro จะลดลง <var>2</var> และสมาธิที่เหลืออยู่คือ <var>9</var></li></ul>
+</li>
+<li>ถัดไป หย่อนลูกบอลหมายเลข <var>3</var> ลงในหลุม (เนื่องจาก <var>P<sub>3</sub> = 2</var> และลูกบอลหมายเลข <var>2</var> ได้ถูกหย่อนลงไปแล้ว จึงสามารถหย่อนลูกบอลหมายเลข <var>3</var> ได้)
+<ul><li>สมาธิของ Bitaro จะลดลง <var>3</var> และสมาธิที่เหลืออยู่คือ <var>6</var></li></ul>
+</li>
+<li>ถัดไป หย่อนลูกบอลหมายเลข <var>4</var> ลงในหลุม (เนื่องจาก <var>P<sub>4</sub> = 3</var> และลูกบอลหมายเลข <var>3</var> ได้ถูกหย่อนลงไปแล้ว จึงสามารถหย่อนลูกบอลหมายเลข <var>4</var> ได้)
+<ul><li>สมาธิของ Bitaro จะลดลง <var>5</var> และสมาธิที่เหลืออยู่คือ <var>1</var></li></ul>
+</li>
+</li></ul>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+นอกจากนี้ Bitaro ไม่สามารถหย่อนลูกบอลหมายเลข <var>5</var> ลงในหลุมได้ ดังนั้น หมายเลขของลูกบอลที่มากที่สุดที่ Bitaro สามารถหย่อนลงหลุมได้คือ <var>4</var>
+</p>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+ตัวอย่างอินพุตนี้สอดคล้องกับเงื่อนไขของเคสย่อยที่ <var>2,3,4,5,6</var>
+</p>
+<hr style="margin-left: 30px; margin-right: 30px;"/>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+<b>ตัวอย่างอินพุต 3</b><br/>
+8 10<br/>
+3 1 4 1 5 9 2 6<br/>
+-1 1 2 -1 4 4 5 7
+</p>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+<b>ตัวอย่างเอาต์พุต 3</b><br/>
+7
+</p>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+ตัวอย่างอินพุตนี้สอดคล้องกับเงื่อนไขของเคสย่อยที่ <var>3,4,5,6</var>
+</p>
+<hr style="margin-left: 30px; margin-right: 30px;"/>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+<b>ตัวอย่างอินพุต 4</b><br/>
+2 1000000000000000<br/>
+1 1<br/>
+2 1
+</p>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+<b>ตัวอย่างเอาต์พุต 4</b><br/>
+-1
+</p>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+เนื่องจาก <var>P<sub>1</sub> = 2</var> การที่จะปล่อยลูกบอล <var>1</var> ได้นั้น จำเป็นที่ลูกบอล <var>2</var> จะต้องถูกปล่อยลงไปแล้ว ในทางกลับกัน เนื่องจาก <var>P<sub>2</sub> = 1</var> การที่จะปล่อยลูกบอล <var>2</var> ได้นั้น ก็จำเป็นที่ลูกบอล <var>1</var> จะต้องถูกปล่อยลงไปแล้วเช่นกัน จากเงื่อนไขนี้ Bitaro จึงไม่สามารถปล่อยลูกบอลได้เลยแม้แต่ลูกเดียว ดังนั้น ให้พิมพ์ <code>-1</code>
+</p>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+ตัวอย่างอินพุตนี้สอดคล้องกับเงื่อนไขของเคสย่อยที่ <var>5,6</var>
+</p>
+<hr style="margin-left: 30px; margin-right: 30px;"/>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+<b>ตัวอย่างอินพุต 5</b><br/>
+9 2468024680<br/>
+123456789 234567891 345678912 456789123 567891234 678912345 789123456 891234567 912345678<br/>
+6 5 4 -1 3 2 1 9 8
+</p>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+<b>ตัวอย่างเอาต์พุต 5</b><br/>
+6
+</p>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+ตัวอย่างอินพุตนี้สอดคล้องกับเงื่อนไขของเคสย่อยที่ <var>5,6</var>
+</p>
+<p class="source-note">Translated from: https://www2.ioi-jp.org/joi/2024/2025-yo2/2025-yo2-t2.html</p></body>
+</html>

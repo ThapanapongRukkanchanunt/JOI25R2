@@ -1,0 +1,307 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01 Transitional//EN">
+
+<html lang="ja">
+<head><meta charset="utf-8"/>
+<meta content="text/html; charset=utf-8" http-equiv="Content-Type"/>
+<meta content="text/css" http-equiv="Content-Style-Type"/>
+<link href="mailto:joi@ioi-jp.org" rev="made"/>
+<title>JOI 2024/2025 二次予選　問題5</title>
+<style data-generated="true">
+body {
+  font-family: "Noto Sans Thai", "TH Sarabun New", "Tahoma", sans-serif;
+  font-size: 11pt;
+  line-height: 1.5;
+  color: #111;
+  max-width: 960px;
+  margin: 24px auto;
+  padding: 0 16px;
+}
+h1, h2, h3, h4, h5, h6 {
+  color: #0f2f5f;
+  margin-top: 1.0em;
+  margin-bottom: 0.35em;
+}
+p { margin: 0.45em 0; }
+ul, ol { margin-top: 0.35em; margin-bottom: 0.55em; }
+li { margin: 0.2em 0; }
+pre, code, kbd, samp {
+  font-family: "Courier New", monospace;
+}
+pre {
+  background: #f6f6f6;
+  border: 1px solid #ddd;
+  padding: 10px 12px;
+  border-radius: 4px;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+table {
+  border-collapse: collapse;
+  margin: 0.7em 0 1em 0;
+  width: auto;
+  max-width: 100%;
+}
+th, td {
+  border: 1px solid #bfbfbf;
+  padding: 6px 8px;
+  vertical-align: top;
+}
+th {
+  background: #eef3fb;
+}
+img {
+  max-width: 100%;
+  height: auto;
+}
+.source-note {
+  margin-top: 2em;
+  font-size: 9pt;
+  color: #666;
+}
+</style></head>
+<body>
+<!-- JOI-TASK-START -->
+<table>
+<tr>
+<td>
+<table border="0" cellpadding="2">
+<tr>
+<th align="center" height="70" style="font-size:large; 
+	     border-style:solid;
+	     border-color:black;
+	     border-width: 3px;" width="80">
+      โจทย์<br/>ข้อ 5
+     </th>
+<th align="left" style="font-size:large;" width="600">
+　　การชนกัน (Collision)　(100 คะแนน)<br/>
+　　จำกัดเวลา: 9 วินาที / จำกัดหน่วยความจำ: 1024 MB
+     </th>
+</tr>
+</table>
+</td>
+</tr>
+</table>
+<h2 style="background-color:silver; border-style:groove; 
+	   margin-left:20px; margin-right:20px; padding:2pt; padding-left:20px;">
+  โจทย์</h2>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+Bitaro อาศัยอยู่รอบทะเลสาบวงกลมขนาดใหญ่ ความยาวรอบทะเลสาบคือ <var>L</var> และที่จุดหนึ่งรอบทะเลสาบนั้นเป็นที่ตั้งของบ้านของ Bitaro เราจะเรียกจุดที่เคลื่อนที่ตามเข็มนาฬิกาไปเป็นระยะทาง <var>x</var> (<var>0 ≦ x &lt; L</var>) จากบ้านของ Bitaro ไปตามริมทะเลสาบว่าจุด <var>x</var> ในตอนนี้ กำลังมีการวางแผนจัดการแข่งขันวิ่งมาราธอนรอบทะเลสาบ
+</p>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+Bitaro ได้ยินมาว่าการแข่งขันวิ่งมาราธอนจะจัดขึ้นตามรายละเอียดดังต่อไปนี้
+</p>
+<ul style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+<li>มีการเตรียมป้ายเบอร์วิ่ง (bib) ที่มีหมายเลขตั้งแต่ <var>0</var> ถึง <var>L - 1</var> ไว้อย่างละ <var>1</var> ชิ้น ผู้เข้าร่วมการแข่งขันวิ่งมาราธอนจะสวมป้ายเบอร์วิ่งเหล่านี้ จุดเริ่มต้นของผู้เข้าแข่งขันที่สวมป้ายเบอร์วิ่ง <var>l</var> (<var>0 ≦ l ≦ L - 1</var>) คือจุด <var>l</var></li>
+<li>หลังจากที่การแข่งขันเริ่มต้นขึ้น เป็นเวลา <var>T</var> วินาที ผู้เข้าแข่งขันจะเคลื่อนที่ไปรอบทะเลสาบตามเข็มนาฬิกาด้วยความเร็วของตนเอง เราจะเรียกช่วงเวลาที่ผ่านไปแล้ว <var>t</var> วินาที (<var>0 ≦ t ≦ T</var>) หลังจากที่การแข่งขันเริ่มต้นขึ้นว่า เวลาที่ <var>t</var></li>
+</ul>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+Bitaro มีรายชื่อผู้เข้าร่วมการแข่งขันวิ่งมาราธอน ในขณะนี้ มีผู้เข้าแข่งขัน <var>N</var> คนอยู่ในรายชื่อ โดยผู้เข้าแข่งขันคนที่ <var>i</var> (<var>1 ≦ i ≦ N</var>) จะสวมป้ายเบอร์วิ่ง <var>A<sub>i</sub></var> และจะเคลื่อนที่ไปรอบทะเลสาบตามเข็มนาฬิกาด้วยความเร็ว <var>S<sub>i</sub></var> ต่อ <var>1</var> วินาที
+</p>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+จากรายชื่อผู้เข้าร่วม Bitaro ได้คำนวณจำนวนครั้งของ<b>การชนกัน</b>ที่เกิดขึ้นระหว่างการแข่งขัน ในที่นี้ การชนกันหมายถึงการที่ผู้เข้าแข่งขัน <var>2</var> คนที่แตกต่างกันมาอยู่ที่จุดเดียวกัน กล่าวให้ชัดเจนคือ เขาได้นับจำนวนของชุด <var>(p, q, t)</var> ซึ่งประกอบด้วยจำนวนเต็ม <var>p, q</var> ที่สอดคล้องกับ <var>0 ≦ p &lt; q ≦ L - 1</var> และ<b>จำนวนจริง</b> <var>t</var> ที่สอดคล้องกับ <var>0 ≦ t ≦ T</var> โดยที่ชุดดังกล่าวต้องเป็นไปตามเงื่อนไขต่อไปนี้
+</p>
+<ul style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+<li>มีผู้เข้าแข่งขันที่สวมป้ายเบอร์วิ่ง <var>p</var></li>
+<li>มีผู้เข้าแข่งขันที่สวมป้ายเบอร์วิ่ง <var>q</var></li>
+<li>ผู้เข้าแข่งขันที่สวมป้ายเบอร์วิ่ง <var>p</var> และผู้เข้าแข่งขันที่สวมป้ายเบอร์วิ่ง <var>q</var> อยู่ที่จุดเดียวกัน ณ เวลาที่ <var>t</var></li>
+</ul>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+อย่างไรก็ตาม หลังจากนั้นได้มีการเปลี่ยนแปลงรายชื่อผู้เข้าร่วม <var>Q</var> ครั้ง การเปลี่ยนแปลงครั้งที่ <var>j</var> (<var>1 ≦ j ≦ Q</var>) จะถูกระบุด้วยจำนวนเต็ม 2 ตัว คือ <var>X<sub>j</sub>, Y<sub>j</sub></var> และมีรายละเอียดดังต่อไปนี้
+</p>
+<ul style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+<li>หากในรายชื่อผู้เข้าร่วมมีผู้ที่สวมป้ายเบอร์ <var>X<sub>j</sub></var> และเคลื่อนที่รอบทะเลสาบตามเข็มนาฬิกาด้วยความเร็ว <var>Y<sub>j</sub></var> ต่อ <var>1</var> วินาทีอยู่ ให้ลบคนนั้นออกจากรายชื่อ มิฉะนั้น ให้เพิ่มผู้ที่สวมป้ายเบอร์ <var>X<sub>j</sub></var> และเคลื่อนที่รอบทะเลสาบตามเข็มนาฬิกาด้วยความเร็ว <var>Y<sub>j</sub></var> ต่อ <var>1</var> วินาทีเข้าไปในรายชื่อใหม่</li>
+</ul>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+อย่างไรก็ตาม รับประกันได้ว่าหลังจากสิ้นสุดการเปลี่ยนแปลงแต่ละครั้ง จะมีผู้เข้าร่วมอยู่ในรายชื่ออย่างน้อย <var>2</var> คน และป้ายเบอร์ที่ผู้เข้าร่วมแต่ละคนสวมใส่จะแตกต่างกันทั้งหมด
+</p>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+Bitaro ต้องการทราบจำนวนครั้งของการชนกันที่จะเกิดขึ้นระหว่างการแข่งขันมาราธอนสำหรับผู้เข้าร่วม ณ เวลาที่การเปลี่ยนแปลงแต่ละครั้งสิ้นสุดลง จากเงื่อนไขของโจทย์ สามารถพิสูจน์ได้ว่าจำนวนครั้งของการชนกันระหว่างการแข่งขันมาราธอนนั้นมีจำกัด
+</p>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+เมื่อได้รับข้อมูลของการแข่งขันมาราธอนและการเปลี่ยนแปลงรายชื่อผู้เข้าร่วม จงเขียนโปรแกรมเพื่อคำนวณหาจำนวนครั้งของการชนกันระหว่างการแข่งขันสำหรับผู้เข้าร่วม ณ เวลาที่การเปลี่ยนแปลงแต่ละครั้งสิ้นสุดลง แล้วตอบเป็นเศษเหลือจากการหารด้วย <var>1 000 000 007</var>
+</p>
+<h2 style="background-color:silver; border-style:groove; 
+	   margin-left:20px; margin-right:20px; padding:2pt; padding-left:20px;">
+  ข้อจำกัด</h2>
+<ul style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+<li><var>2 ≦ N</var>．</li>
+<li><var>N ≦ L ≦ 10<sup>9</sup></var>．</li>
+<li><var>1 ≦ T ≦ 10<sup>9</sup></var>．</li>
+<li><var>0 ≦ A<sub>i</sub> ≦ L - 1</var> (<var>1 ≦ i ≦ N</var>)．</li>
+<li><var>A<sub>i</sub> ≠ A<sub>j</sub></var> (<var>1 ≦ i &lt; j ≦ N</var>)．</li>
+<li><var>1 ≦ S<sub>i</sub> ≦ 10<sup>9</sup></var> (<var>1 ≦ i ≦ N</var>)．</li>
+<li><var>1 ≦ Q</var>．</li>
+<li><var>N + Q ≦ 100 000</var>．</li>
+<li><var>0 ≦ X<sub>j</sub> ≦ L - 1</var> (<var>1 ≦ j ≦ Q</var>)．</li>
+<li><var>1 ≦ Y<sub>j</sub> ≦ 10<sup>9</sup></var> (<var>1 ≦ j ≦ Q</var>)．</li>
+<li>หลังจากการเปลี่ยนแปลงแต่ละครั้งสิ้นสุดลง จะมีผู้เข้าร่วมอย่างน้อย <var>2</var> คน</li>
+<li>หลังจากการเปลี่ยนแปลงแต่ละครั้งสิ้นสุดลง ตำแหน่งเริ่มต้นของผู้เข้าร่วมจะแตกต่างกันทั้งหมด</li>
+<li>ค่าที่รับในอินพุตทั้งหมดเป็นจำนวนเต็ม</li>
+</ul>
+<h2 style="background-color:silver; border-style:groove; 
+	   margin-left:20px; margin-right:20px; padding:2pt; padding-left:20px;">
+  ข้อย่อย</h2>
+<ol style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+<li>(<var>10</var> คะแนน) <var>T = 1</var>，<var>S<sub>i</sub> ≦ 2</var> (<var>1 ≦ i ≦ N</var>)，<var>Y<sub>j</sub> ≦ 2</var> (<var>1 ≦ j ≦ Q</var>)．</li>
+<li>(<var>8</var> คะแนน) <var>N ≦ 2 000</var> และ <var>Q = 1</var>.</li>
+<li>(<var>11</var> คะแนน) <var>N ≦ 2 000</var> และ <var>Q ≦ 2 000</var>.</li>
+<li>(<var>27</var> คะแนน) <var>Q = 1</var>.</li>
+<li>(<var>34</var> คะแนน) <var>N + Q ≦ 78 000</var>.</li>
+<li>(<var>10</var> คะแนน) ไม่มีเงื่อนไขเพิ่มเติม.</li>
+</ol>
+<h2 style="background-color:silver; border-style:groove; 
+	   margin-left:20px; margin-right:20px; padding:2pt; padding-left:20px;">
+  อินพุต</h2>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+อินพุตจะถูกกำหนดให้ในรูปแบบต่อไปนี้:<br/>
+<var>N</var> <var>L</var> <var>T</var><br/>
+<var>A<sub>1</sub></var> <var>A<sub>2</sub></var> <var>…</var> <var>A<sub>N</sub></var><br/>
+<var>S<sub>1</sub></var> <var>S<sub>2</sub></var> <var>…</var> <var>S<sub>N</sub></var><br/>
+<var>Q</var><br/>
+<var>X<sub>1</sub></var> <var>Y<sub>1</sub></var><br/>
+<var>X<sub>2</sub></var> <var>Y<sub>2</sub></var><br/>
+<var>:</var><br/>
+<var>X<sub>Q</sub></var> <var>Y<sub>Q</sub></var>
+</p>
+<h2 style="background-color:silver; border-style:groove; 
+	   margin-left:20px; margin-right:20px; padding:2pt; padding-left:20px;">
+  เอาต์พุต</h2>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+ให้แสดงผลลัพธ์ <var>Q</var> บรรทัด ในบรรทัดที่ <var>j</var> (<var>1 ≦ j ≦ Q</var>) ให้แสดงผลเป็นเศษเหลือจากการหารจำนวนครั้งของการชนกันที่เกิดขึ้นระหว่างการแข่งขันมาราธอนของผู้เข้าร่วม ณ เวลาที่การเปลี่ยนแปลงครั้งที่ <var>j</var> เสร็จสิ้น ด้วย <var>1 000 000 007</var>.
+</p>
+<h2 style="background-color:silver; border-style:groove; 
+	   margin-left:20px; margin-right:20px; padding:2pt; padding-left:20px;">
+  ตัวอย่างอินพุตและเอาต์พุต</h2>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+<b>ตัวอย่างอินพุต 1</b><br/>
+3 7 2<br/>
+1 6 3<br/>
+4 1 6<br/>
+1<br/>
+4 2
+</p>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+<b>ตัวอย่างเอาต์พุต 1</b><br/>
+7
+</p>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+เมื่อการเปลี่ยนแปลงครั้งที่ <var>1</var> เสร็จสิ้น จะมีผู้เข้าร่วมทั้งหมด <var>4</var> คน ข้อมูลของผู้เข้าร่วมแต่ละคนมีดังนี้:
+</p>
+<ol style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+<li>ผู้เข้าแข่งขันหมายเลข <var>1</var> เริ่มต้นที่ตำแหน่ง <var>1</var> และเคลื่อนที่ตามเข็มนาฬิกาด้วยความเร็ว <var>4</var> ต่อวินาที</li>
+<li>ผู้เข้าแข่งขันหมายเลข <var>6</var> เริ่มต้นที่ตำแหน่ง <var>6</var> และเคลื่อนที่ตามเข็มนาฬิกาด้วยความเร็ว <var>1</var> ต่อวินาที</li>
+<li>ผู้เข้าแข่งขันหมายเลข <var>3</var> เริ่มต้นที่ตำแหน่ง <var>3</var> และเคลื่อนที่ตามเข็มนาฬิกาด้วยความเร็ว <var>6</var> ต่อวินาที</li>
+<li>ผู้เข้าแข่งขันหมายเลข <var>4</var> เริ่มต้นที่ตำแหน่ง <var>4</var> และเคลื่อนที่ตามเข็มนาฬิกาด้วยความเร็ว <var>2</var> ต่อวินาที</li>
+</ol>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+เมื่อการเปลี่ยนแปลงครั้งที่ <var>1</var> เสร็จสิ้น การชนกันระหว่างการแข่งขันมาราธอนของผู้เข้าร่วมมีทั้งหมด <var>7</var> ครั้งดังนี้:
+</p>
+<ol style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+<li>ที่เวลา <var>1÷4</var> ผู้เข้าแข่งขันหมายเลข <var>3</var> และผู้เข้าแข่งขันหมายเลข <var>4</var> จะอยู่ที่ตำแหน่งเดียวกันคือ <var>9÷2</var>.</li>
+<li>ที่เวลา <var>3÷5</var> ผู้เข้าแข่งขันที่สวมหมายเลข <var>3</var> และผู้เข้าแข่งขันที่สวมหมายเลข <var>6</var> อยู่ที่ตำแหน่งเดียวกันคือ <var>33÷5</var></li>
+<li>ที่เวลา <var>3÷2</var> ผู้เข้าแข่งขันที่สวมหมายเลข <var>1</var> และผู้เข้าแข่งขันที่สวมหมายเลข <var>4</var> อยู่ที่ตำแหน่งเดียวกันคือ <var>0</var></li>
+<li>ที่เวลา <var>5÷3</var> ผู้เข้าแข่งขันที่สวมหมายเลข <var>1</var> และผู้เข้าแข่งขันที่สวมหมายเลข <var>6</var> อยู่ที่ตำแหน่งเดียวกันคือ <var>2÷3</var></li>
+<li>ที่เวลา <var>2</var> ผู้เข้าแข่งขันที่สวมหมายเลข <var>3</var> และผู้เข้าแข่งขันที่สวมหมายเลข <var>4</var> อยู่ที่ตำแหน่งเดียวกันคือ <var>1</var></li>
+<li>ที่เวลา <var>2</var> ผู้เข้าแข่งขันที่สวมหมายเลข <var>3</var> และผู้เข้าแข่งขันที่สวมหมายเลข <var>6</var> อยู่ที่ตำแหน่งเดียวกันคือ <var>1</var></li>
+<li>ที่เวลา <var>2</var> ผู้เข้าแข่งขันที่สวมหมายเลข <var>4</var> และผู้เข้าแข่งขันที่สวมหมายเลข <var>6</var> อยู่ที่ตำแหน่งเดียวกันคือ <var>1</var></li>
+</ol>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+ตัวอย่างอินพุตนี้เป็นไปตามเงื่อนไขของกรณีย่อยที่ <var>2,3,4,5,6</var>
+</p>
+<hr style="margin-left: 30px; margin-right: 30px;"/>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+<b>ตัวอย่างอินพุต 2</b><br/>
+3 6 1<br/>
+1 3 4<br/>
+1 1 1<br/>
+2<br/>
+0 2<br/>
+1 1
+</p>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+<b>ตัวอย่างเอาต์พุต 2</b><br/>
+1<br/>
+0
+</p>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+ณ จุดที่การเปลี่ยนแปลงครั้งที่ <var>1</var> สิ้นสุดลง มีผู้เข้าแข่งขัน <var>4</var> คน ข้อมูลเกี่ยวกับผู้เข้าแข่งขันแต่ละคนเป็นดังนี้
+</p>
+<ol style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+<li>ผู้เข้าแข่งขันที่สวมหมายเลข <var>1</var> เริ่มต้นจากตำแหน่ง <var>1</var> และเคลื่อนที่ตามเข็มนาฬิกาด้วยความเร็ว <var>1</var> ต่อ <var>1</var> วินาที</li>
+<li>ผู้เข้าแข่งขันที่สวมหมายเลข <var>3</var> เริ่มต้นจากตำแหน่ง <var>3</var> และเคลื่อนที่ตามเข็มนาฬิกาด้วยความเร็ว <var>1</var> ต่อ <var>1</var> วินาที</li>
+<li>ผู้เข้าแข่งขันที่สวมหมายเลข <var>4</var> เริ่มต้นจากตำแหน่ง <var>4</var> และเคลื่อนที่ตามเข็มนาฬิกาด้วยความเร็ว <var>1</var> ต่อ <var>1</var> วินาที</li>
+<li>ผู้เข้าแข่งขันที่สวมหมายเลข <var>0</var> เริ่มต้นจากตำแหน่ง <var>0</var> และเคลื่อนที่ตามเข็มนาฬิกาด้วยความเร็ว <var>2</var> ต่อ <var>1</var> วินาที</li>
+</ol>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+ณ จุดที่การเปลี่ยนแปลงครั้งที่ <var>1</var> สิ้นสุดลง การชนกันระหว่างผู้เข้าแข่งขันจะมีทั้งหมด <var>1</var> ครั้งดังนี้
+</p>
+<ol style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+<li>ที่เวลา <var>1</var> ผู้เข้าแข่งขันที่สวมหมายเลข <var>0</var> และผู้เข้าแข่งขันที่สวมหมายเลข <var>1</var> อยู่ที่ตำแหน่งเดียวกันคือ <var>2</var></li>
+</ol>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+ณ จุดที่การเปลี่ยนแปลงครั้งที่ <var>2</var> สิ้นสุดลง มีผู้เข้าแข่งขัน <var>3</var> คน ข้อมูลเกี่ยวกับผู้เข้าแข่งขันแต่ละคนเป็นดังนี้
+</p>
+<ol style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+<li>ผู้เข้าแข่งขันที่สวมหมายเลข <var>3</var> เริ่มต้นจากตำแหน่ง <var>3</var> และเคลื่อนที่ตามเข็มนาฬิกาด้วยความเร็ว <var>1</var> ต่อ <var>1</var> วินาที</li>
+<li>ผู้เข้าแข่งขันที่สวมหมายเลข <var>4</var> เริ่มต้นจากตำแหน่ง <var>4</var> และเคลื่อนที่ตามเข็มนาฬิกาด้วยความเร็ว <var>1</var> ต่อ <var>1</var> วินาที</li>
+<li>ผู้เข้าแข่งขันที่สวมหมายเลข <var>0</var> เริ่มต้นจากตำแหน่ง <var>0</var> และเคลื่อนที่ตามเข็มนาฬิกาด้วยความเร็ว <var>2</var> ต่อ <var>1</var> วินาที</li>
+</ol>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+ณ จุดเวลาที่การเปลี่ยนแปลงครั้งที่ <var>2</var> เสร็จสิ้น จำนวนการชนกันของผู้เข้าร่วมทั้งหมดตลอดการแข่งขันมาราธอนคือ <var>0</var> ครั้ง
+</p>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+ตัวอย่างอินพุตนี้สอดคล้องกับข้อจำกัดของปัญหาย่อยที่ <var>1,3,5,6</var>
+</p>
+<hr style="margin-left: 30px; margin-right: 30px;"/>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+<b>ตัวอย่างอินพุตที่ 3</b><br/>
+2 100000 993754689<br/>
+58683 3478<br/>
+28489 48682814<br/>
+1<br/>
+28482 39599461
+</p>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+<b>ตัวอย่างเอาต์พุตที่ 3</b><br/>
+9265409
+</p>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+ณ จุดเวลาที่การเปลี่ยนแปลงครั้งที่ <var>1</var> เสร็จสิ้น มีผู้เข้าร่วมทั้งหมด <var>3</var> คน ข้อมูลสำหรับผู้เข้าร่วมแต่ละคนเป็นดังนี้
+</p>
+<ol style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+<li>สวมป้ายหมายเลข <var>58 683</var> และเริ่มจากตำแหน่ง <var>58 683</var> เคลื่อนที่ตามเข็มนาฬิกาด้วยความเร็ว <var>28 489</var> ต่อ <var>1</var> วินาที</li>
+<li>สวมป้ายหมายเลข <var>3 478</var> และเริ่มจากตำแหน่ง <var>3 478</var> เคลื่อนที่ตามเข็มนาฬิกาด้วยความเร็ว <var>48 682 814</var> ต่อ <var>1</var> วินาที</li>
+<li>สวมป้ายหมายเลข <var>28 482</var> และเริ่มจากตำแหน่ง <var>28 482</var> เคลื่อนที่ตามเข็มนาฬิกาด้วยความเร็ว <var>39 599 461</var> ต่อ <var>1</var> วินาที</li>
+</ol>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+ณ จุดเวลาที่การเปลี่ยนแปลงครั้งที่ <var>1</var> เสร็จสิ้น จำนวนการชนกันของผู้เข้าร่วมทั้งหมดตลอดการแข่งขันมาราธอนคือ <var>967 009 272 178</var> ครั้ง ดังนั้น เศษเหลือจากการหารจำนวนครั้งของการชนกันที่เกิดขึ้นระหว่างการแข่งขันมาราธอนด้วย <var>1 000 000 007</var> คือ <var>9 265 409</var>
+</p>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+ตัวอย่างอินพุตนี้สอดคล้องกับข้อจำกัดของปัญหาย่อยที่ <var>2,3,4,5,6</var>
+</p>
+<hr style="margin-left: 30px; margin-right: 30px;"/>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+<b>ตัวอย่างอินพุตที่ 4</b><br/>
+7 100 100<br/>
+34 12 46 23 57 63 99<br/>
+12 34 23 12 34 12 23<br/>
+5<br/>
+67 34<br/>
+99 23<br/>
+33 34<br/>
+99 12<br/>
+23 12
+</p>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+<b>ตัวอย่างเอาต์พุตที่ 4</b><br/>
+330<br/>
+264<br/>
+341<br/>
+440<br/>
+341
+</p>
+<p style="line-height: 200%;  margin-left: 30px; margin-right: 30px;">
+ตัวอย่างอินพุตนี้สอดคล้องกับข้อจำกัดของปัญหาย่อยที่ <var>3,5,6</var>
+</p>
+<p class="source-note">Translated from: https://www2.ioi-jp.org/joi/2024/2025-yo2/2025-yo2-t5.html</p></body>
+</html>
